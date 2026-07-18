@@ -5,14 +5,32 @@
 **Client: Flutter (Dart).** Chosen per the earlier decision to target both Android (launch platform) and iOS (later) from one codebase, with performance good enough for a code-editor widget and animated skill-tree path. State management: **Riverpod**. Local persistence/offline lesson cache: **Drift (SQLite)**.
 
 **Backend:** a thin API layer, not a monolith — this app's backend needs are modest (auth, progress sync, subscription entitlement, content delivery, AI proxy) and shouldn't be over-built pre-revenue.
-- **Auth + user data + realtime sync:** Firebase Auth + Firestore, *or* Supabase (Postgres) — either is fine; Supabase is preferable if the team wants SQL and to avoid Firestore's query limitations as leaderboards/analytics grow.
+
+**Decision: Firebase**, over Supabase. Both were viable; Firebase wins here specifically because (a) `flutter_riverpod` + FlutterFire's official Flutter SDKs are the most mature client integration for this stack, (b) Firestore's offline persistence is built in and free, which matters for a "learn on the go, spotty connection" mobile app, and (c) one vendor covers auth, database, functions, crash reporting, and push in a single console/IAM surface — fewer moving pieces for a small team pre-revenue. Supabase's SQL/Postgres would be preferable if the roadmap needed complex relational queries (it doesn't yet — progress and content are both simple documents) or if the team already knew SQL better than NoSQL data-modeling; revisit only if that changes.
+
+**Firebase product lineup (the specific config, not just "use Firebase"):**
+- **Auth: anonymous-first.** Every install starts with `signInAnonymously()` — progress starts tracking from lesson 1 with zero signup friction — then prompts to *link* that anonymous identity to Google Sign-In or email/password at a natural moment (after finishing the first lesson, or on an exit-intent "save your progress" prompt). Forcing signup before any value is delivered measurably kills onboarding conversion; linking preserves the anonymous UID's data instead of losing it, so nothing is thrown away when the user upgrades to a real credential.
+- **Cloud Firestore**, not Realtime Database — structured documents fit the progress/content model, offline persistence is automatic, and security rules scope per-user access declaratively (see `firestore.rules`).
+- **Data model:** `users/{uid}` holds profile + `xp` + `streakDays` + `dailyGoalMinutes` + `selectedTrack` + a `completedLessons` map (`{lessonId: xpAwarded}`). A map field, not a subcollection, is the deliberate choice for MVP scale (a few hundred lessons per user, tops) — it's one document read for the whole path screen instead of N. Move to a subcollection only if per-lesson metadata (timestamps, attempt counts) becomes real product need.
+- **Cloud Functions (Node/TypeScript), on the Blaze (pay-as-you-go) plan** — the Spark free plan blocks outbound network calls, which the AI proxy needs to reach the Claude API, so Blaze is a hard requirement, not a nice-to-have. This does mean attaching a billing method in Google Cloud Console; at MVP traffic it should cost close to $0 (Blaze keeps the same free monthly invocation/compute quota Spark has, it just allows *exceeding* it and calling external APIs). Two functions for now: `askAiTutor` (the AI proxy — see §1 AI tutor bullet below) and a Firestore-triggered `onXpWrite` that maintains a small denormalized `leaderboards/global` doc (top 50 by XP) so the client never queries across all users directly.
+- **Firebase App Check**, wired to Play Integrity on Android — attached to both Firestore and the callable Functions so only requests from the real, unmodified Devly app can call the (metered, costs-real-money) AI proxy. This is the direct mitigation for the "unlimited AI help must not become unlimited API cost" risk called out below.
+- **Firebase Crashlytics**, not a separate Sentry account — since Firebase is now the single vendor, consolidating crash reporting into the same console avoids a second dashboard/IAM setup for no real benefit at this stage.
+- **Firebase Cloud Messaging**, driven by Cloud Functions based on streak-at-risk / re-engagement logic (see marketing doc §7) — never client-scheduled local-only reminders, since those can't be tuned or measured centrally.
+
 - **Content delivery:** lessons authored as structured JSON (schema in §3), served from the same backend or a CDN-fronted static bucket — content is small and changes far less often than user data, so it doesn't need the same infrastructure.
 - **Code execution sandbox:** never execute user-submitted code on-device unsandboxed or on a shared server process. Use an isolated, rate-limited code-execution service (self-hosted **Judge0** or **Piston**, or a managed equivalent) — each run in its own ephemeral container with strict CPU/memory/time limits and no network access. This is a real security requirement, not boilerplate: unsandboxed code execution is a direct path to remote code execution on your own infrastructure.
-- **AI tutor:** never call the LLM provider directly from the client with an embedded API key — proxy every AI request through the backend so the key stays server-side, so usage/cost can be rate-limited per user (critical for the "unlimited AI help" Pro perk not to become unlimited API cost), and so prompts can be logged for quality/safety review. Use the Claude API (Anthropic) for the tutor — Claude Sonnet 5 for lesson-embedded hints (cheap, fast, good at "explain this error"-style prompts), reserve a stronger model only if a future "build a project with AI" mode needs deeper reasoning.
-- **Subscriptions/entitlement:** integrate Google Play Billing via **RevenueCat** rather than raw Billing Library calls — it handles receipt validation, entitlement state, and (when iOS ships) App Store Billing from the same backend logic, which meaningfully reduces subscription-bug surface area.
+- **AI tutor:** never call the LLM provider directly from the client with an embedded API key — proxy every AI request through the `askAiTutor` Cloud Function so the key stays server-side (as a Functions secret, not committed), so usage/cost can be rate-limited per user (critical for the "unlimited AI help" Pro perk not to become unlimited API cost), and so prompts can be logged for quality/safety review. Use the Claude API (Anthropic) for the tutor — Claude Sonnet 5 for lesson-embedded hints (cheap, fast, good at "explain this error"-style prompts), reserve a stronger model only if a future "build a project with AI" mode needs deeper reasoning.
+- **Subscriptions/entitlement:** integrate Google Play Billing via **RevenueCat** rather than raw Billing Library calls — it handles receipt validation, entitlement state, and (when iOS ships) App Store Billing from the same backend logic, which meaningfully reduces subscription-bug surface area. RevenueCat's webhook lands on a small Cloud Function that writes the entitlement flag onto `users/{uid}`.
 - **Analytics:** a product analytics tool with funnel/retention cohorting (Amplitude, Mixpanel, or PostHog) *in addition to* Play Console's own stats — Play Console alone cannot answer "what's D7 retention by acquisition channel," which is the single most important number in the strategy doc.
-- **Crash/error reporting:** Sentry or Firebase Crashlytics from day one of internal testing, not added after launch.
-- **Push notifications:** Firebase Cloud Messaging, driven by the backend based on streak-at-risk / re-engagement logic (see marketing doc §7) — never client-scheduled local-only reminders, since those can't be tuned or measured centrally.
+
+**Provisioning the real project (needs a human with a Google account):** creating the live Firebase project requires an interactive Google OAuth login (`firebase login`) — that can't be done from an unattended coding session, so this step is on you. It's five minutes:
+1. [console.firebase.google.com](https://console.firebase.google.com) → Add project → name it (e.g. `devly-app`) → keep Google Analytics on (it's the same Analytics integration referenced above).
+2. Add an Android app inside the project using the applicationId `com.devly.devly_app` (matches `app/android/app/build.gradle.kts`) → download `google-services.json` → drop it in `app/android/app/`.
+3. Build Settings → Usage and billing → upgrade to **Blaze** (needed for Cloud Functions' outbound network calls, per the AI-proxy requirement above) — a card on file, not a charge, at MVP traffic.
+4. Enable: Authentication (Anonymous + Google sign-in methods), Firestore (production mode — the rules in `app/firestore.rules` lock it down, not the default "test mode"), and App Check (register the Android app with Play Integrity).
+5. Either install the Firebase CLI + FlutterFire CLI yourself and run `flutterfire configure` inside `app/` (this generates `lib/firebase_options.dart` with real values, overwriting the placeholder committed here), or open Project Settings → General → "Your apps" → Android app and hand me the config values directly and I'll fill in `lib/firebase_options.dart` and wire it into `main.dart`.
+
+Everything else — the repository code, security rules, Cloud Functions source — is already written against this plan (see `app/lib/services/firebase/`, `app/firestore.rules`, `functions/`) and ready to activate the moment real config lands; it deliberately isn't wired into `main.dart` yet so the app keeps working standalone until then.
 
 ## 2. Architecture (text diagram)
 
@@ -20,21 +38,25 @@
 Flutter App (Android → iOS later)
   ├─ Lesson/Editor UI, Skill-tree Path, IDE, Profile, Paywall
   ├─ Local cache (Drift/SQLite) — offline lesson access, queued progress events
-  └─ API client (auth token attached)
+  ├─ Firebase App Check (Play Integrity) attached to every Firestore/Functions call
+  └─ Firebase Auth (anonymous → linked Google/email)
         │
         ▼
-Backend API (thin service layer)
-  ├─ Auth (Firebase Auth / Supabase Auth)
-  ├─ Progress & user data (Firestore / Postgres)
-  ├─ Content service (lesson JSON, versioned, CDN-cached)
-  ├─ Entitlement service (RevenueCat webhook → Play Billing + App Store Billing)
-  ├─ AI proxy (rate-limited per user/tier → Claude API)
-  └─ Code-execution proxy → sandboxed runner service
-              │
-              ▼
-        Judge0 / Piston (isolated containers, no network, hard resource limits)
+Firebase (Blaze plan)
+  ├─ Cloud Firestore — users/{uid} (profile, xp, streak, completedLessons map)
+  │     └─ onXpWrite trigger → leaderboards/global (denormalized top 50)
+  ├─ Cloud Functions
+  │     ├─ askAiTutor (callable, rate-limited per user/tier → Claude API)
+  │     └─ revenueCatWebhook → writes entitlement flag onto users/{uid}
+  ├─ Cloud Messaging — streak-at-risk / re-engagement pushes
+  └─ Crashlytics
+        │
+        ▼
+  Code-execution proxy → sandboxed runner service (Judge0 / Piston,
+  isolated containers, no network, hard resource limits) — separate
+  from Firebase; Cloud Functions is the wrong place to run untrusted code.
 
-Cross-cutting: Analytics (Amplitude/PostHog), Crash reporting (Sentry), Push (FCM)
+Cross-cutting: Analytics (Amplitude/PostHog), Content CDN (lesson JSON, §3)
 ```
 
 ## 3. Content pipeline

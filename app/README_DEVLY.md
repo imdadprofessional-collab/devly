@@ -35,20 +35,26 @@ everything below is either real local logic or an honest stub.
 
 ## What's stubbed (and why)
 
-These all need an account/service from the "what I need from you" list before
-they can be real — see `docs/03-tech-architecture.md` §1 for the specific
-services (Firebase/Supabase, Anthropic API, RevenueCat, a sandboxed code-exec
-service):
+Firebase is now the chosen backend and its client + server code is written
+(`lib/services/firebase/`, `firestore.rules`, `../functions/`) — but none of
+it is deployed or wired into the running app yet, because it's blocked on a
+real Firebase project (needs a human Google login — see
+`docs/03-tech-architecture.md` "Provisioning the real project"). Until then:
 
 - **IDE "Run"** (`lib/features/ide/ide_screen.dart`) shows fixed demo output,
   not a real interpreter. Wiring this up requires the sandboxed execution
   service — **never execute arbitrary user code unsandboxed**, see the tech doc.
-- **"Ask AI"** panels are static copy, not a live Claude API call. Needs the
-  AI proxy (server-side, so API keys never ship in the client).
+- **"Ask AI"** panels are static copy, not a live call to the `askAiTutor`
+  Cloud Function (written, typechecked, not deployed — see `../functions/`).
 - **Paywall "Start free trial"** shows an explanatory snackbar instead of
-  starting a real purchase — needs RevenueCat + Play Billing.
-- **Leaderboard** is fixed demo data — needs the backend's user/progress service.
-- **No persistence** — progress resets on app restart. Needs the same backend.
+  starting a real purchase — needs RevenueCat + Play Billing, plus the
+  `revenueCatWebhook` function (also written, not deployed) to sync entitlement.
+- **Leaderboard** is fixed demo data — the `onXpWrite` function that would
+  maintain a real one is written but not deployed.
+- **No persistence** — progress resets on app restart. `CloudProgressRepository`
+  (Firestore-backed, matching `ProgressState`) exists but isn't called from
+  `ProgressNotifier` yet — see `lib/services/firebase/README.md` for the
+  exact activation steps once a real project exists.
 - **Certificate "Share"** shows a snackbar instead of a real share sheet/export.
 
 ## Content

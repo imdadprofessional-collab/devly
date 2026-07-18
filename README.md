@@ -4,7 +4,8 @@ A mobile coding-education app (Android/Play Store first), positioned as a narrow
 
 ## Contents
 
-- [`app/`](app/) — the Flutter app itself. Onboarding, the learning path, an interactive fill-in-the-blank lesson engine (loading real content from `app/assets/content/`), a mobile IDE/playground mock, streaks/XP/leaderboard, the Pro paywall, and the portfolio certificate screen — all running end-to-end on real state (Riverpod), with no backend yet. See `app/README_DEVLY.md` for what's wired up vs. stubbed and how to run it.
+- [`app/`](app/) — the Flutter app itself. Onboarding, the learning path, an interactive fill-in-the-blank lesson engine across three tracks (Python/JavaScript/HTML/CSS, loading real content from `app/assets/content/`), a mobile IDE/playground mock, streaks/XP/leaderboard, the Pro paywall, and the portfolio certificate screen — all running end-to-end on real state (Riverpod). See `app/README_DEVLY.md` for what's wired up vs. stubbed and how to run it.
+- [`app/lib/services/firebase/`](app/lib/services/firebase/) + [`functions/`](functions/) — the backend, chosen and built (Firebase: Auth, Firestore, Cloud Functions, App Check, Crashlytics, FCM — see `docs/03-tech-architecture.md` for why), but **not deployed or wired into the running app yet** — it's blocked on a real Firebase project, which needs a human Google login. See the READMEs in both directories for exactly what's ready vs. what's left.
 - [`design/ui-ux-concept.html`](design/ui-ux-concept.html) — the original 9-screen UI/UX concept the app UI is built from (open in a browser).
 - [`docs/01-product-strategy.md`](docs/01-product-strategy.md) — vision, competitive positioning, target audience, monetization model, content roadmap, success metrics, risks.
 - [`docs/02-aso-marketing.md`](docs/02-aso-marketing.md) — Play Store listing copy, keyword strategy, screenshot/video plan, pre-launch through growth-loop marketing plan, budget tiers.
