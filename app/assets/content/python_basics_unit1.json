@@ -1,0 +1,128 @@
+{
+  "unit_id": "py-basics-01",
+  "track": "python",
+  "title": "Getting Started",
+  "description": "Print things, store values, and make your first decisions in Python.",
+  "lessons": [
+    {
+      "lesson_id": "py-b01-01",
+      "type": "fill_blank",
+      "prompt": "Use print() to show text on the screen.",
+      "starter_code": "___(\"Hello, Devly!\")",
+      "blank": { "answer": "print", "distractors": ["show", "echo"] },
+      "expected_output": "Hello, Devly!",
+      "hint": "The function that displays text is print().",
+      "xp": 10
+    },
+    {
+      "lesson_id": "py-b01-02",
+      "type": "fill_blank",
+      "prompt": "Text needs matching quotes on both sides.",
+      "starter_code": "print(___Hello, Devly!___)",
+      "blank": { "answer": "\"", "distractors": ["'", "`"] },
+      "expected_output": "Hello, Devly!",
+      "hint": "Double quotes work — so do single quotes, just match them.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "py-b01-03",
+      "type": "fill_blank",
+      "prompt": "Store a value in a variable so you can reuse it.",
+      "starter_code": "name = \"Rafi\"\nprint(___)",
+      "blank": { "answer": "name", "distractors": ["Rafi", "print"] },
+      "expected_output": "Rafi",
+      "hint": "Print the variable, not the word 'name' as text.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "py-b01-04",
+      "type": "fill_blank",
+      "prompt": "Numbers don't need quotes.",
+      "starter_code": "age = ___\nprint(age)",
+      "blank": { "answer": "21", "distractors": ["\"21\"", "twenty-one"] },
+      "expected_output": "21",
+      "hint": "Whole numbers are written without quotes in Python.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "py-b01-05",
+      "type": "fill_blank",
+      "prompt": "f-strings let you mix variables into text.",
+      "starter_code": "name = \"Rafi\"\nprint(___\"Hi, {name}!\")",
+      "blank": { "answer": "f", "distractors": ["p", "s"] },
+      "expected_output": "Hi, Rafi!",
+      "hint": "Put an f right before the opening quote.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-06",
+      "type": "fill_blank",
+      "prompt": "Add two numbers together.",
+      "starter_code": "total = 4 ___ 3\nprint(total)",
+      "blank": { "answer": "+", "distractors": ["and", "plus"] },
+      "expected_output": "7",
+      "hint": "Python uses the same + symbol as arithmetic.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "py-b01-07",
+      "type": "fill_blank",
+      "prompt": "Check if two values are equal with ==.",
+      "starter_code": "age = 21\nif age ___ 21:\n    print(\"Just turned 21!\")",
+      "blank": { "answer": "==", "distractors": ["=", "==="] },
+      "expected_output": "Just turned 21!",
+      "hint": "A single = assigns a value. Comparing uses two equal signs.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-08",
+      "type": "fill_blank",
+      "prompt": "else runs when the if condition is false.",
+      "starter_code": "age = 15\nif age >= 18:\n    print(\"Adult\")\n___:\n    print(\"Minor\")",
+      "blank": { "answer": "else", "distractors": ["elif", "then"] },
+      "expected_output": "Minor",
+      "hint": "The catch-all branch keyword in Python is else.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-09",
+      "type": "fill_blank",
+      "prompt": "Loop through a list and print each item.",
+      "starter_code": "for item in groceries:\n    print(___)\n# prints each grocery",
+      "blank": { "answer": "item", "distractors": ["groceries", "i"] },
+      "expected_output": "eggs\nflour\nolive oil",
+      "hint": "The loop variable holds the current item each time through.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-10",
+      "type": "fill_blank",
+      "prompt": "range() generates a sequence of numbers to loop over.",
+      "starter_code": "for i in ___(3):\n    print(i)",
+      "blank": { "answer": "range", "distractors": ["list", "count"] },
+      "expected_output": "0\n1\n2",
+      "hint": "range(3) counts 0, 1, 2 — three numbers starting at zero.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-11",
+      "type": "fill_blank",
+      "prompt": "append() adds an item to the end of a list.",
+      "starter_code": "cart = [\"eggs\"]\ncart.___(\"milk\")\nprint(cart)",
+      "blank": { "answer": "append", "distractors": ["add", "push"] },
+      "expected_output": "['eggs', 'milk']",
+      "hint": "Lists grow with the .append() method.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "py-b01-12",
+      "type": "project",
+      "project_title": "Grocery List CLI",
+      "prompt": "Put it together: build a tiny program that stores a grocery list and prints a total.",
+      "starter_code": "groceries = [\"eggs\", \"flour\", \"olive oil\"]\nfor item in groceries:\n    print(f\"- {item}\")\nprint(f\"{len(groceries)} items total\")",
+      "expected_output": "- eggs\n- flour\n- olive oil\n3 items total",
+      "hint": "This combines variables, an f-string, and a for loop from this unit.",
+      "xp": 30
+    }
+  ]
+}

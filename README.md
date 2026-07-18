@@ -1,12 +1,11 @@
 # Devly: Learn to Code – Python, JS, HTML
 
-A mobile coding-education app concept (Android/Play Store first), positioned as a narrower, portfolio-first, AI-native alternative to Mimo.
-
-This repo currently holds the **strategy and design phase** — no app code yet.
+A mobile coding-education app (Android/Play Store first), positioned as a narrower, portfolio-first, AI-native alternative to Mimo.
 
 ## Contents
 
-- [`design/ui-ux-concept.html`](design/ui-ux-concept.html) — 9-screen UI/UX concept (open in a browser). Covers onboarding, the learning path, an interactive lesson, the mobile IDE + AI tutor, profile/streaks, the Pro paywall, and the portfolio certificate screen, in both the app's dark and light themes.
+- [`app/`](app/) — the Flutter app itself. Onboarding, the learning path, an interactive fill-in-the-blank lesson engine (loading real content from `app/assets/content/`), a mobile IDE/playground mock, streaks/XP/leaderboard, the Pro paywall, and the portfolio certificate screen — all running end-to-end on real state (Riverpod), with no backend yet. See `app/README_DEVLY.md` for what's wired up vs. stubbed and how to run it.
+- [`design/ui-ux-concept.html`](design/ui-ux-concept.html) — the original 9-screen UI/UX concept the app UI is built from (open in a browser).
 - [`docs/01-product-strategy.md`](docs/01-product-strategy.md) — vision, competitive positioning, target audience, monetization model, content roadmap, success metrics, risks.
 - [`docs/02-aso-marketing.md`](docs/02-aso-marketing.md) — Play Store listing copy, keyword strategy, screenshot/video plan, pre-launch through growth-loop marketing plan, budget tiers.
 - [`docs/03-tech-architecture.md`](docs/03-tech-architecture.md) — Flutter-based stack decision, architecture, content pipeline, Play Store policy/compliance checklist (billing, data safety, age/kids policy, account deletion, GDPR/CCPA), roadmap and rough team/cost, and the retention/LTV gates that should decide when to scale spend.
@@ -14,6 +13,7 @@ This repo currently holds the **strategy and design phase** — no app code yet.
 ## Suggested reading order
 
 1. `docs/01-product-strategy.md` — the "why" and the numbers that actually determine revenue.
-2. `design/ui-ux-concept.html` — the "what."
-3. `docs/03-tech-architecture.md` — the "how" and the compliance conditions that gate a real Play Store launch.
-4. `docs/02-aso-marketing.md` — how people find it once it's live.
+2. `design/ui-ux-concept.html` — the "what," as a design concept.
+3. `app/` — the "what," as running code.
+4. `docs/03-tech-architecture.md` — the "how" and the compliance conditions that gate a real Play Store launch.
+5. `docs/02-aso-marketing.md` — how people find it once it's live.
