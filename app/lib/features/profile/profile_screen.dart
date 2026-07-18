@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../data/content_repository.dart';
 import '../../state/progress_provider.dart';
 import '../../theme/tokens.dart';
 
@@ -37,7 +38,8 @@ class ProfileScreen extends ConsumerWidget {
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                           color: p.text)),
-                  Text('Level ${1 + progress.xp ~/ 200} · Python',
+                  Text(
+                      'Level ${1 + progress.xp ~/ 200} · ${trackDisplayName(progress.track)}',
                       style: TextStyle(fontSize: 12, color: p.textDim)),
                 ],
               ),

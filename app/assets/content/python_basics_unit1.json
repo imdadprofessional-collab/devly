@@ -3,6 +3,7 @@
   "track": "python",
   "title": "Getting Started",
   "description": "Print things, store values, and make your first decisions in Python.",
+  "tags": ["Python", "Loops", "Functions"],
   "lessons": [
     {
       "lesson_id": "py-b01-01",

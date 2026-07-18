@@ -53,12 +53,29 @@ service):
 
 ## Content
 
-Only `assets/content/python_basics_unit1.json` exists so far (12 lessons,
-Python "Getting Started" unit, ending in a capstone project that unlocks the
-certificate screen). JavaScript, HTML/CSS, and the rest of the Python path
-from `docs/01-product-strategy.md`'s content roadmap still need writing —
-same JSON schema, new files, register them in `pubspec.yaml` assets and add a
-loader/provider next to `pythonUnit1Provider` in `lib/state/progress_provider.dart`.
+Three Unit-1 "Getting Started" tracks exist, each 12 lessons ending in a
+capstone project that unlocks the certificate screen:
+
+- `assets/content/python_basics_unit1.json`
+- `assets/content/javascript_basics_unit1.json`
+- `assets/content/html_css_basics_unit1.json`
+
+The track picked in onboarding drives which one loads — see
+`contentPathForTrack()` / `trackDisplayName()` in `lib/data/content_repository.dart`
+and `activeUnitProvider` in `lib/state/progress_provider.dart`, which every
+screen (path, lesson, certificate) watches instead of a hardcoded track.
+`lib/theme/code_highlighter.dart`'s `highlightCode()` is track-aware too
+(Python/JS share a tokenizer with different keyword sets; HTML/CSS gets its
+own lightweight tag/attribute/property tokenizer) — see
+`test/code_highlighter_test.dart` for the coverage on each.
+
+SQL is on the roadmap (`docs/01-product-strategy.md` Phase 2) but has no
+content yet, so it's shown disabled ("Soon") in onboarding rather than
+silently falling back to Python content under a "SQL Path" label.
+
+Beyond Unit 1 (units 2+ for each track, and the SQL track itself) still needs
+writing — same JSON schema, new files under `assets/content/`, wire a new
+path into `_trackContentPaths` in `content_repository.dart`.
 
 ## Platforms enabled
 

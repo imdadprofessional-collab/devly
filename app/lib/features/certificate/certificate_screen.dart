@@ -11,7 +11,7 @@ class CertificateScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = DevlyPalette.dark;
-    final unitAsync = ref.watch(pythonUnit1Provider);
+    final unitAsync = ref.watch(activeUnitProvider);
 
     return Scaffold(
       backgroundColor: p.bg,
@@ -70,10 +70,8 @@ class CertificateScreen extends ConsumerWidget {
                         Wrap(
                           spacing: 6,
                           alignment: WrapAlignment.center,
-                          children: const [
-                            _Tag('Python'),
-                            _Tag('Loops'),
-                            _Tag('Functions'),
+                          children: [
+                            for (final tag in unit.tags) _Tag(tag),
                           ],
                         ),
                       ],

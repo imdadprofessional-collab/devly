@@ -11,15 +11,21 @@ class _TrackOption {
   final String desc;
   final String chip;
   final Color chipColor;
+  final bool comingSoon;
 
-  const _TrackOption(this.id, this.label, this.desc, this.chip, this.chipColor);
+  const _TrackOption(this.id, this.label, this.desc, this.chip, this.chipColor,
+      {this.comingSoon = false});
 }
 
+// SQL has no lesson content yet (docs/01-product-strategy.md Phase 2) — kept
+// visible so the roadmap is honest, but disabled so picking it can't land on
+// a track label that doesn't match the (Python) content it would fall back to.
 const _tracks = [
   _TrackOption('python', 'Python', 'Automation, data, backend basics', 'Py', Color(0xFF2D6FE0)),
   _TrackOption('javascript', 'JavaScript', 'Interactive websites & apps', 'JS', Color(0xFFA5760A)),
   _TrackOption('html', 'HTML & CSS', 'Build your first web page', '</>', Color(0xFFD1402F)),
-  _TrackOption('sql', 'SQL', 'Query & shape real data', 'DB', Color(0xFF0B8F79)),
+  _TrackOption('sql', 'SQL', 'Query & shape real data', 'DB', Color(0xFF0B8F79),
+      comingSoon: true),
 ];
 
 class TrackPickerScreen extends ConsumerStatefulWidget {
@@ -63,58 +69,77 @@ class _TrackPickerScreenState extends ConsumerState<TrackPickerScreen> {
                     itemBuilder: (context, i) {
                       final t = _tracks[i];
                       final selected = t.id == _selected;
-                      return InkWell(
-                        borderRadius: BorderRadius.circular(DevlyRadius.lg),
-                        onTap: () => setState(() => _selected = t.id),
-                        child: Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: selected
-                                ? p.accent.withValues(alpha: 0.1)
-                                : p.surface,
-                            borderRadius: BorderRadius.circular(DevlyRadius.lg),
-                            border: Border.all(
-                              color: selected ? p.accent : p.border,
-                              width: selected ? 1.5 : 1,
+                      return Opacity(
+                        opacity: t.comingSoon ? 0.5 : 1,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(DevlyRadius.lg),
+                          onTap: t.comingSoon
+                              ? null
+                              : () => setState(() => _selected = t.id),
+                          child: Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: selected
+                                  ? p.accent.withValues(alpha: 0.1)
+                                  : p.surface,
+                              borderRadius: BorderRadius.circular(DevlyRadius.lg),
+                              border: Border.all(
+                                color: selected ? p.accent : p.border,
+                                width: selected ? 1.5 : 1,
+                              ),
                             ),
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: t.chipColor.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(11),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: t.chipColor.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(11),
+                                  ),
+                                  child: Text(t.chip,
+                                      style: TextStyle(
+                                          fontFamily: monoFontFamily,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 13,
+                                          color: t.chipColor)),
                                 ),
-                                child: Text(t.chip,
-                                    style: TextStyle(
-                                        fontFamily: monoFontFamily,
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 13,
-                                        color: t.chipColor)),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(t.label,
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 15,
-                                            color: p.text)),
-                                    Text(t.desc,
-                                        style: TextStyle(
-                                            fontSize: 12, color: p.textDim)),
-                                  ],
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(t.label,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 15,
+                                              color: p.text)),
+                                      Text(t.desc,
+                                          style: TextStyle(
+                                              fontSize: 12, color: p.textDim)),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              if (selected)
-                                Icon(Icons.check_circle_rounded,
-                                    color: p.accent, size: 22),
-                            ],
+                                if (t.comingSoon)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: p.surface2,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text('Soon',
+                                        style: TextStyle(
+                                            fontFamily: monoFontFamily,
+                                            fontSize: 10,
+                                            color: p.textDim)),
+                                  )
+                                else if (selected)
+                                  Icon(Icons.check_circle_rounded,
+                                      color: p.accent, size: 22),
+                              ],
+                            ),
                           ),
                         ),
                       );

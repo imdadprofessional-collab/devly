@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../data/content_repository.dart';
 import '../../data/models/lesson.dart';
 import '../../state/progress_provider.dart';
 import '../../theme/tokens.dart';
@@ -15,7 +16,7 @@ class PathScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = DevlyPalette.dark;
     final progress = ref.watch(progressProvider);
-    final unitAsync = ref.watch(pythonUnit1Provider);
+    final unitAsync = ref.watch(activeUnitProvider);
 
     return Scaffold(
       backgroundColor: p.bg,
@@ -23,7 +24,7 @@ class PathScreen extends ConsumerWidget {
         p: p,
         streakDays: progress.streakDays,
         xp: progress.xp,
-        trackLabel: 'Python Path',
+        trackLabel: '${trackDisplayName(progress.track)} Path',
       ),
       body: unitAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

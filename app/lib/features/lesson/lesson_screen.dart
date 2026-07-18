@@ -23,7 +23,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     final p = DevlyPalette.dark;
-    final unitAsync = ref.watch(pythonUnit1Provider);
+    final unitAsync = ref.watch(activeUnitProvider);
 
     return Scaffold(
       backgroundColor: p.bg,
@@ -72,9 +72,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   child: lesson.isProject
                       ? RichText(
                           text: TextSpan(
-                              children:
-                                  highlightPython(lesson.starterCode, p, 12.5)))
-                      : _BlankCode(lesson: lesson, p: p, selected: _selectedOption),
+                              children: highlightCode(
+                                  lesson.starterCode, unit.track, p, 12.5)))
+                      : _BlankCode(
+                          lesson: lesson,
+                          track: unit.track,
+                          p: p,
+                          selected: _selectedOption),
                 ),
                 if (!lesson.isProject) ...[
                   const SizedBox(height: 14),
@@ -187,16 +191,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 /// blank chip, keeping syntax highlighting on the surrounding code.
 class _BlankCode extends StatelessWidget {
   final Lesson lesson;
+  final String track;
   final DevlyPalette p;
   final String? selected;
-  const _BlankCode({required this.lesson, required this.p, required this.selected});
+  const _BlankCode(
+      {required this.lesson,
+      required this.track,
+      required this.p,
+      required this.selected});
 
   @override
   Widget build(BuildContext context) {
     final parts = lesson.starterCode.split('___');
     final spans = <InlineSpan>[];
     for (var i = 0; i < parts.length; i++) {
-      spans.addAll(highlightPython(parts[i], p, 13));
+      spans.addAll(highlightCode(parts[i], track, p, 13));
       if (i != parts.length - 1) {
         spans.add(WidgetSpan(
           alignment: PlaceholderAlignment.middle,

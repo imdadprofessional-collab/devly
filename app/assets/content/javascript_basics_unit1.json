@@ -1,0 +1,129 @@
+{
+  "unit_id": "js-basics-01",
+  "track": "javascript",
+  "title": "Getting Started",
+  "description": "Print things, store values, and make your first decisions in JavaScript.",
+  "tags": ["JavaScript", "Arrays", "Functions"],
+  "lessons": [
+    {
+      "lesson_id": "js-b01-01",
+      "type": "fill_blank",
+      "prompt": "Use console.log() to show text in the console.",
+      "starter_code": "___(\"Hello, Devly!\")",
+      "blank": { "answer": "console.log", "distractors": ["print", "log"] },
+      "expected_output": "Hello, Devly!",
+      "hint": "JavaScript prints to the console with console.log().",
+      "xp": 10
+    },
+    {
+      "lesson_id": "js-b01-02",
+      "type": "fill_blank",
+      "prompt": "Declare a variable with let so you can change it later.",
+      "starter_code": "___ name = \"Rafi\";\nconsole.log(name);",
+      "blank": { "answer": "let", "distractors": ["const", "new"] },
+      "expected_output": "Rafi",
+      "hint": "let declares a variable you can reassign later.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "js-b01-03",
+      "type": "fill_blank",
+      "prompt": "const declares a variable that can't be reassigned.",
+      "starter_code": "___ pi = 3.14;\nconsole.log(pi);",
+      "blank": { "answer": "const", "distractors": ["let", "var"] },
+      "expected_output": "3.14",
+      "hint": "Use const for values that shouldn't change.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "js-b01-04",
+      "type": "fill_blank",
+      "prompt": "Template literals use backticks and ${} to mix in variables.",
+      "starter_code": "const name = \"Rafi\";\nconsole.log(___Hi, ${name}!___)",
+      "blank": { "answer": "`", "distractors": ["\"", "'"] },
+      "expected_output": "Hi, Rafi!",
+      "hint": "Backticks let you embed ${variables} directly in a string.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-05",
+      "type": "fill_blank",
+      "prompt": "Add two numbers together.",
+      "starter_code": "const total = 4 ___ 3;\nconsole.log(total);",
+      "blank": { "answer": "+", "distractors": ["and", "plus"] },
+      "expected_output": "7",
+      "hint": "JavaScript uses the same + symbol as arithmetic.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "js-b01-06",
+      "type": "fill_blank",
+      "prompt": "=== checks both value and type — the safe way to compare in JS.",
+      "starter_code": "const age = 21;\nif (age ___ 21) {\n  console.log(\"Just turned 21!\");\n}",
+      "blank": { "answer": "===", "distractors": ["=", "=="] },
+      "expected_output": "Just turned 21!",
+      "hint": "A single = assigns. == compares loosely. === compares strictly — prefer it.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-07",
+      "type": "fill_blank",
+      "prompt": "else runs when the if condition is false.",
+      "starter_code": "const age = 15;\nif (age >= 18) {\n  console.log(\"Adult\");\n} ___ {\n  console.log(\"Minor\");\n}",
+      "blank": { "answer": "else", "distractors": ["elif", "then"] },
+      "expected_output": "Minor",
+      "hint": "JavaScript's catch-all branch keyword is else, same as Python.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-08",
+      "type": "fill_blank",
+      "prompt": "A classic for loop counts with a variable.",
+      "starter_code": "for (let i = 0; i ___ 3; i++) {\n  console.log(i);\n}",
+      "blank": { "answer": "<", "distractors": ["<=", "=="] },
+      "expected_output": "0\n1\n2",
+      "hint": "i < 3 stops right before i reaches 3 — three iterations total.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-09",
+      "type": "fill_blank",
+      "prompt": "push() adds an item to the end of an array.",
+      "starter_code": "const cart = [\"eggs\"];\ncart.___(\"milk\");\nconsole.log(cart);",
+      "blank": { "answer": "push", "distractors": ["append", "add"] },
+      "expected_output": "[ 'eggs', 'milk' ]",
+      "hint": "JavaScript arrays grow with .push(), not .append() like Python.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-10",
+      "type": "fill_blank",
+      "prompt": "length tells you how many items are in an array.",
+      "starter_code": "const groceries = [\"eggs\", \"flour\", \"olive oil\"];\nconsole.log(groceries.___);",
+      "blank": { "answer": "length", "distractors": ["size", "count"] },
+      "expected_output": "3",
+      "hint": "Arrays use the .length property, not a size() method.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-11",
+      "type": "fill_blank",
+      "prompt": "function declares a reusable block of code.",
+      "starter_code": "___ greet(name) {\n  return `Hi, ${name}!`;\n}\nconsole.log(greet(\"Rafi\"));",
+      "blank": { "answer": "function", "distractors": ["def", "func"] },
+      "expected_output": "Hi, Rafi!",
+      "hint": "JavaScript uses the function keyword, not def like Python.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "js-b01-12",
+      "type": "project",
+      "project_title": "Grocery List CLI (JS)",
+      "prompt": "Put it together: loop through a list and log a running total.",
+      "starter_code": "const groceries = [\"eggs\", \"flour\", \"olive oil\"];\nfor (const item of groceries) {\n  console.log(`- ${item}`);\n}\nconsole.log(`${groceries.length} items total`);",
+      "expected_output": "- eggs\n- flour\n- olive oil\n3 items total",
+      "hint": "This combines const, a template literal, and a for...of loop from this unit.",
+      "xp": 30
+    }
+  ]
+}

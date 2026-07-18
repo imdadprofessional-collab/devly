@@ -66,6 +66,10 @@ final progressProvider = NotifierProvider<ProgressNotifier, ProgressState>(
   ProgressNotifier.new,
 );
 
-final pythonUnit1Provider = FutureProvider<LessonUnit>((ref) {
-  return ContentRepository().loadUnit(pythonBasicsUnit1Path);
+/// Unit 1 content for whichever track is currently selected (defaults to
+/// Python before onboarding sets one). Path/lesson/certificate screens all
+/// watch this instead of a single hardcoded track.
+final activeUnitProvider = FutureProvider<LessonUnit>((ref) {
+  final track = ref.watch(progressProvider.select((s) => s.track));
+  return ContentRepository().loadUnit(contentPathForTrack(track));
 });

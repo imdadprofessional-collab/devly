@@ -1,0 +1,129 @@
+{
+  "unit_id": "html-basics-01",
+  "track": "html",
+  "title": "Getting Started",
+  "description": "Structure a page with HTML, then style it with CSS.",
+  "tags": ["HTML", "CSS", "Selectors"],
+  "lessons": [
+    {
+      "lesson_id": "html-b01-01",
+      "type": "fill_blank",
+      "prompt": "Closing tags mirror the opening tag name.",
+      "starter_code": "<p>Hello, Devly!</___>",
+      "blank": { "answer": "p", "distractors": ["h1", "div"] },
+      "expected_output": "Hello, Devly!",
+      "hint": "<p> pairs with </p> — the closing tag always matches the opening one.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "html-b01-02",
+      "type": "fill_blank",
+      "prompt": "Headings range from <h1> (largest) to <h6> (smallest).",
+      "starter_code": "<___>Welcome to Devly</h1>",
+      "blank": { "answer": "h1", "distractors": ["h6", "header"] },
+      "expected_output": "Welcome to Devly",
+      "hint": "<h1> is the biggest, most important heading on a page.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "html-b01-03",
+      "type": "fill_blank",
+      "prompt": "The href attribute tells a link where to go.",
+      "starter_code": "<a ___=\"https://devly.app\">Visit Devly</a>",
+      "blank": { "answer": "href", "distractors": ["src", "link"] },
+      "expected_output": "Visit Devly",
+      "hint": "Links use href for their destination URL.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-04",
+      "type": "fill_blank",
+      "prompt": "Images use src to point at the image file.",
+      "starter_code": "<img ___=\"avatar.png\" alt=\"Profile picture\">",
+      "blank": { "answer": "src", "distractors": ["href", "img"] },
+      "expected_output": "[renders avatar.png]",
+      "hint": "src is the source — where the image file lives. href is for links.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-05",
+      "type": "fill_blank",
+      "prompt": "<div> is a generic container for grouping content.",
+      "starter_code": "<___>\n  <p>Grouped content</p>\n</div>",
+      "blank": { "answer": "div", "distractors": ["span", "section"] },
+      "expected_output": "Grouped content",
+      "hint": "<div> has no visual meaning on its own — it just groups things.",
+      "xp": 10
+    },
+    {
+      "lesson_id": "html-b01-06",
+      "type": "fill_blank",
+      "prompt": "class lets CSS target this element by name.",
+      "starter_code": "<p ___=\"highlight\">Important note</p>",
+      "blank": { "answer": "class", "distractors": ["id", "style"] },
+      "expected_output": "Important note",
+      "hint": "class can be reused on many elements; id must be unique per page.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-07",
+      "type": "fill_blank",
+      "prompt": "The color property sets text color in CSS.",
+      "starter_code": ".highlight {\n  ___: orange;\n}",
+      "blank": { "answer": "color", "distractors": ["background", "font"] },
+      "expected_output": "[text renders in orange]",
+      "hint": "color changes text color. background-color changes the fill behind it.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-08",
+      "type": "fill_blank",
+      "prompt": "A dot before a name selects everything with that class.",
+      "starter_code": "___highlight {\n  color: orange;\n}",
+      "blank": { "answer": ".", "distractors": ["#", "*"] },
+      "expected_output": "[.highlight elements render in orange]",
+      "hint": "A dot (.) selects by class. A hash (#) selects by id.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-09",
+      "type": "fill_blank",
+      "prompt": "<ul> holds list items; each one is an <li>.",
+      "starter_code": "<ul>\n  <___>Eggs</li>\n  <li>Flour</li>\n</ul>",
+      "blank": { "answer": "li", "distractors": ["ul", "item"] },
+      "expected_output": "• Eggs\n• Flour",
+      "hint": "Every item inside a <ul> is wrapped in its own <li>.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-10",
+      "type": "fill_blank",
+      "prompt": "padding adds space inside an element, between its border and content.",
+      "starter_code": ".card {\n  ___: 16px;\n}",
+      "blank": { "answer": "padding", "distractors": ["margin", "border"] },
+      "expected_output": "[16px of breathing room inside the card]",
+      "hint": "padding is inside the border; margin is outside it.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-11",
+      "type": "fill_blank",
+      "prompt": "display: flex lines up children in a row by default.",
+      "starter_code": ".row {\n  display: ___;\n}",
+      "blank": { "answer": "flex", "distractors": ["block", "grid"] },
+      "expected_output": "[children line up horizontally]",
+      "hint": "flex is the most common way to lay out a row of elements.",
+      "xp": 15
+    },
+    {
+      "lesson_id": "html-b01-12",
+      "type": "project",
+      "project_title": "Profile Card (HTML/CSS)",
+      "prompt": "Put it together: a simple profile card with a heading, a paragraph, and a styled container.",
+      "starter_code": "<div class=\"card\">\n  <h1>Rafi</h1>\n  <p>Learning to code with Devly.</p>\n</div>\n\n<style>\n.card {\n  padding: 16px;\n  color: #1b2233;\n}\n</style>",
+      "expected_output": "Rafi\nLearning to code with Devly.",
+      "hint": "This combines a div container, a heading, a paragraph, and CSS padding/color from this unit.",
+      "xp": 30
+    }
+  ]
+}

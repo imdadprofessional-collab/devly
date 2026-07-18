@@ -59,6 +59,7 @@ class LessonUnit {
   final String track;
   final String title;
   final String description;
+  final List<String> tags;
   final List<Lesson> lessons;
 
   const LessonUnit({
@@ -66,6 +67,7 @@ class LessonUnit {
     required this.track,
     required this.title,
     required this.description,
+    required this.tags,
     required this.lessons,
   });
 
@@ -74,6 +76,7 @@ class LessonUnit {
         track: json['track'] as String,
         title: json['title'] as String,
         description: json['description'] as String,
+        tags: (json['tags'] as List?)?.cast<String>() ?? const [],
         lessons: (json['lessons'] as List)
             .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
             .toList(),

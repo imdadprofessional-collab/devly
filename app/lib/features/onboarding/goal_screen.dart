@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../data/content_repository.dart';
 import '../../state/progress_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.dart';
@@ -111,7 +112,8 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                                     text:
                                         '$_selected min/day gets most learners through '),
                                 TextSpan(
-                                    text: 'Python Basics',
+                                    text:
+                                        '${trackDisplayName(ref.watch(progressProvider).track)} Basics',
                                     style: TextStyle(
                                         color: p.text,
                                         fontWeight: FontWeight.w600)),
