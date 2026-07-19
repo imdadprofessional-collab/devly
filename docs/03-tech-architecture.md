@@ -18,7 +18,7 @@
 - **Firebase Cloud Messaging**, driven by Cloud Functions based on streak-at-risk / re-engagement logic (see marketing doc §7) — never client-scheduled local-only reminders, since those can't be tuned or measured centrally.
 
 - **Content delivery:** lessons authored as structured JSON (schema in §3), served from the same backend or a CDN-fronted static bucket — content is small and changes far less often than user data, so it doesn't need the same infrastructure.
-- **Code execution sandbox:** never execute user-submitted code on-device unsandboxed or on a shared server process. Use an isolated, rate-limited code-execution service (self-hosted **Judge0** or **Piston**, or a managed equivalent) — each run in its own ephemeral container with strict CPU/memory/time limits and no network access. This is a real security requirement, not boilerplate: unsandboxed code execution is a direct path to remote code execution on your own infrastructure.
+- **Code execution sandbox:** never execute user-submitted code on-device unsandboxed or on a shared server process. Use an isolated, rate-limited code-execution service (self-hosted **Piston**, or a managed equivalent) — each run in its own ephemeral container with strict CPU/memory/time limits and no network access. This is a real security requirement, not boilerplate: unsandboxed code execution is a direct path to remote code execution on your own infrastructure. **Built:** `app/lib/services/execution/piston_execution_repository.dart` (tested against Piston's documented API shape) is wired into the IDE playground today, and `execution-service/docker-compose.yml` is the self-hosted Piston deployment — see `execution-service/README.md` for that plus a lower-effort public-instance bridge option for a closed beta. Deliberately kept off the Firebase stack: standing up per-submission container isolation needs a real Docker host, which Cloud Functions/Cloud Run's default sandboxing doesn't allow.
 - **AI tutor:** never call the LLM provider directly from the client with an embedded API key — proxy every AI request through the `askAiTutor` Cloud Function so the key stays server-side (as a Functions secret, not committed), so usage/cost can be rate-limited per user (critical for the "unlimited AI help" Pro perk not to become unlimited API cost), and so prompts can be logged for quality/safety review. Use the Claude API (Anthropic) for the tutor — Claude Sonnet 5 for lesson-embedded hints (cheap, fast, good at "explain this error"-style prompts), reserve a stronger model only if a future "build a project with AI" mode needs deeper reasoning.
 - **Subscriptions/entitlement:** integrate Google Play Billing via **RevenueCat** rather than raw Billing Library calls — it handles receipt validation, entitlement state, and (when iOS ships) App Store Billing from the same backend logic, which meaningfully reduces subscription-bug surface area. RevenueCat's webhook lands on a small Cloud Function that writes the entitlement flag onto `users/{uid}`.
 - **Analytics:** a product analytics tool with funnel/retention cohorting (Amplitude, Mixpanel, or PostHog) *in addition to* Play Console's own stats — Play Console alone cannot answer "what's D7 retention by acquisition channel," which is the single most important number in the strategy doc.
@@ -39,22 +39,22 @@ Flutter App (Android → iOS later)
   ├─ Lesson/Editor UI, Skill-tree Path, IDE, Profile, Paywall
   ├─ Local cache (Drift/SQLite) — offline lesson access, queued progress events
   ├─ Firebase App Check (Play Integrity) attached to every Firestore/Functions call
-  └─ Firebase Auth (anonymous → linked Google/email)
-        │
-        ▼
-Firebase (Blaze plan)
-  ├─ Cloud Firestore — users/{uid} (profile, xp, streak, completedLessons map)
-  │     └─ onXpWrite trigger → leaderboards/global (denormalized top 50)
+  ├─ Firebase Auth (anonymous → linked Google/email)
+  └─ PistonExecutionRepository — IDE "Run" → EXECUTION_SERVICE_URL
+        │                              │
+        ▼                              ▼
+Firebase (Blaze plan)          Code-execution service (execution-service/,
+  ├─ Cloud Firestore —         self-hosted Piston — isolated containers,
+  │  users/{uid} (profile,     no network, hard resource limits, needs a
+  │  xp, streak,               real Docker host, deliberately not on
+  │  completedLessons map)     Firebase — see execution-service/README.md)
+  │     └─ onXpWrite trigger
+  │        → leaderboards/global (denormalized top 50)
   ├─ Cloud Functions
   │     ├─ askAiTutor (callable, rate-limited per user/tier → Claude API)
   │     └─ revenueCatWebhook → writes entitlement flag onto users/{uid}
   ├─ Cloud Messaging — streak-at-risk / re-engagement pushes
   └─ Crashlytics
-        │
-        ▼
-  Code-execution proxy → sandboxed runner service (Judge0 / Piston,
-  isolated containers, no network, hard resource limits) — separate
-  from Firebase; Cloud Functions is the wrong place to run untrusted code.
 
 Cross-cutting: Analytics (Amplitude/PostHog), Content CDN (lesson JSON, §3)
 ```

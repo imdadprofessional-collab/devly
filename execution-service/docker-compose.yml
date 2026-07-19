@@ -1,0 +1,33 @@
+# Self-hosted Piston — the sandboxed code-execution service referenced in
+# docs/03-tech-architecture.md ("Code execution sandbox") and used by
+# app/lib/services/execution/piston_execution_repository.dart.
+#
+# `privileged: true` and the Docker socket mount are load-bearing, not
+# boilerplate: Piston runs each submission in its own isolated container
+# with its own resource limits, and needs Docker access to create those
+# containers on demand. That means this cannot run inside most serverless
+# platforms (including Cloud Functions/Cloud Run's default sandboxing,
+# which doesn't allow nested containers) — it needs a real host with a
+# Docker daemon: a small VM (a $5-6/mo droplet or a GCE e2-small is plenty
+# at MVP traffic), not a Firebase product. Keeping it separate from the
+# Firebase project is deliberate, not an oversight.
+#
+# See README.md in this directory for setup, language installation, and
+# the lower-effort "closed beta bridge" alternative (the public emkc.org
+# Piston instance) if standing up a VM isn't worth it yet.
+
+services:
+  api:
+    image: ghcr.io/engineer-man/piston
+    restart: always
+    privileged: true
+    ports:
+      - "2000:2000"
+    volumes:
+      - piston_data:/piston
+      - /var/run/docker.sock:/var/run/docker.sock
+    tmpfs:
+      - /piston/jobs:exec
+
+volumes:
+  piston_data:

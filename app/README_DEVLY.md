@@ -32,18 +32,25 @@ everything below is either real local logic or an honest stub.
   palette/type tokens from the UI/UX concept, including the light-onboarding /
   dark-core-app split. Fonts (Sora, JetBrains Mono) are bundled as assets, not
   fetched at runtime — offline-safe by default.
+- **IDE "Run"** (`lib/features/ide/ide_screen.dart`) is a real, editable
+  code editor (syntax-highlighted while you type, via a custom
+  `TextEditingController`) that actually calls a Piston-compatible execution
+  service through `PistonExecutionRepository` — see "What's stubbed" below
+  for why it shows an explainer instead of output out of the box.
 
 ## What's stubbed (and why)
 
-Firebase is now the chosen backend and its client + server code is written
+Firebase is the chosen backend and its client + server code is written
 (`lib/services/firebase/`, `firestore.rules`, `../functions/`) — but none of
 it is deployed or wired into the running app yet, because it's blocked on a
 real Firebase project (needs a human Google login — see
 `docs/03-tech-architecture.md` "Provisioning the real project"). Until then:
 
-- **IDE "Run"** (`lib/features/ide/ide_screen.dart`) shows fixed demo output,
-  not a real interpreter. Wiring this up requires the sandboxed execution
-  service — **never execute arbitrary user code unsandboxed**, see the tech doc.
+- **IDE "Run"** calls a real, tested HTTP client (`PistonExecutionRepository`,
+  see `lib/services/execution/README.md`) — but no execution service is
+  deployed yet (`EXECUTION_SERVICE_URL` is unset by default), so it shows an
+  honest "not configured" message rather than fake output. See
+  `../execution-service/README.md` for the two ways to stand one up.
 - **"Ask AI"** panels are static copy, not a live call to the `askAiTutor`
   Cloud Function (written, typechecked, not deployed — see `../functions/`).
 - **Paywall "Start free trial"** shows an explanatory snackbar instead of
