@@ -2,7 +2,7 @@ name: Android test build (APK + AAB)
 
 on:
   push:
-    branches: [main]
+    branches: [claude/devly-app-ui-ux-strategy-8tg0ye]
   pull_request:
   workflow_dispatch: {}
 
