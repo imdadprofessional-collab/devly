@@ -38,14 +38,37 @@ jobs:
         run: flutter test
         continue-on-error: true
 
-      # android/app's release buildType is deliberately signed with the debug
-      # keystore (see android/app/build.gradle.kts) until a real release
-      # signing config exists, so these are test-installable, not Play-ready.
+      # If ANDROID_KEYSTORE_BASE64 is set (repo secret), decode it and sign
+      # release builds with it; otherwise android/app/build.gradle.kts falls
+      # back to the debug keystore, so these stay test-installable rather
+      # than failing outright when the secret hasn't been added yet.
+      - name: Decode release keystore
+        id: keystore
+        run: |
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/devly-release.keystore"
+            echo "path=$RUNNER_TEMP/devly-release.keystore" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+
       - name: Build APK
         run: flutter build apk --release
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
       - name: Build App Bundle
         run: flutter build appbundle --release
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
 
       - uses: actions/upload-artifact@v4
         with:
