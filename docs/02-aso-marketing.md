@@ -5,8 +5,8 @@
 ## 1. App identity
 
 **App name (title, ≤30 chars on Play):**
-`Devly: Learn to Code – Python, JS, HTML`
-(30 characters as specified — at the Play Store's title limit, so no room to add more keywords here; all remaining keyword equity has to come from the short/long description, see below.)
+`Devly: Code Python, JS, HTML`
+(28 characters — the original draft here was actually 39 chars and over Play's 30-char title limit; this trims "Learn to" while keeping all three language keywords, which carry more search intent than "Learn to Code" alone. All remaining keyword equity has to come from the short/long description, see below.)
 
 **Short description (≤80 chars, shown before "Read more"):**
 `Learn Python, JavaScript, HTML & SQL. Build real projects. Code on the go.`
